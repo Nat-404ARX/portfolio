@@ -3,21 +3,18 @@
 /* ── VARIABLES ── */
 
 :root {
-  --bg:           #ffffff;
   --bg-main:      #FAFAF8;
-  --bg-secondary: #ffffff;
-  --bg-tertiary:  #b4b4b4;
+  --bg-alt : rgba(255, 255, 255, 0.88);
+  --bg-secondary: #737373;
 
-  --text-main:      #101010;
+  --text-main: #19b4ff;
   --text-secondary: #545454;
   --text-muted:     #737373;
   --text-inverse:   #ffffff;
 
   --primary:        #19b4ff;
-  --primary-hover:  #85d2ff;
-  --primary-active: #2084b6;
-  --secondary:      #d9d9d9;
-  --secondary-hover: #FAFAF8;
+  --secondary:  #85d2ff;
+  --terciary: #2084b6;
 
   --border:        #a6a6a6;
   --border-frame:  7px;
@@ -26,19 +23,25 @@
   --radius-small: 8px;
   --radius-main:  12px;
   --radius-large: 18px;
-  --radius:       var(--radius-main);
 
   --font-main:   "Orbitron", sans-serif;
   --font-pixel:  "Pixelify Sans", sans-serif;
   --font-titre:  "Chakra Petch", sans-serif;
 
-  /* Aliases backward-compat */
-  --bg-light:               var(--bg-secondary);
-  --light-primary:          var(--primary);
-  --light-primary-lighter:  var(--primary-hover);
-  --light-primary-darker:   var(--primary-active);
-  --light-secondary:        var(--secondary);
-  --border-color:           var(--border);
+  /* Tailles de texte */
+  --text-2xs:  10px;
+  --text-xs:   11px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-md:   15px;
+  --text-lg:   18px;
+  --text-xl:   22px;
+  --text-2xl:  32px;
+  --text-3xl:  34px;
+
+  /* Couleurs supplémentaires */
+  --bg-dark:      #545454;
+  --chat-accent:  var(--terciary);
 }
 
 /* ── RESET ── */
@@ -52,7 +55,7 @@
 }
 
 body {
-  background: var(--bg-secondary);
+  background: var(--bg-main);
   color: var(--text-main);
   font-family: var(--font-main);
   font-weight: 500;
@@ -71,10 +74,10 @@ h1, h2, h3 {
 }
 
 h4 {
-  font-size: 34px;
+  font-size: var(--text-3xl);
   font-family: var(--font-main);
   font-weight: bold;
-  color: var(--bg-light);
+  color: var(--text-inverse);
 }
 
 button {
@@ -105,7 +108,7 @@ img {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary-hover);
+  background: var(--secondary);
   border-radius: 2px;
 }
 
@@ -115,7 +118,7 @@ img {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--primary-hover) transparent;
+  scrollbar-color: var(--secondary) transparent;
 }
 
 /* ── BUTTONS ── */
@@ -127,7 +130,7 @@ img {
   border: var(--border-btn) solid var(--primary);
   background: transparent;
   color: var(--primary);
-  font-size: 14px;
+  font-size: var(--text-base);
   font-family: var(--font-pixel);
   cursor: pointer;
   transition: 0.2s;
@@ -135,16 +138,16 @@ img {
 
 .btn:hover {
   background: var(--primary);
-  color: var(--bg-light);
+  color: var(--text-inverse);
 }
 
 .btn.primary {
   background: var(--primary);
-  color: var(--bg-light);
+  color: var(--text-inverse);
 }
 
 .btn.primary:hover {
-  background-color: var(--bg-light);
+  background-color: var(--text-inverse);
   color: var(--primary);
 }
 
@@ -155,7 +158,7 @@ img {
 
 .btn.secondary:hover {
   background-color: var(--secondary);
-  color: var(--bg-light);
+  color: var(--text-inverse);
 }
 
 /* ── OVERLAY ── */
@@ -174,6 +177,7 @@ img {
 /* ── APP HEADER (bannière hero) ── */
 
 .app-header {
+  display: none;
   width: 100vw;
   margin-left: 50%;
   transform: translateX(-50%);
@@ -209,7 +213,7 @@ img {
 }
 
 .settings-arrow:hover {
-  color: var(--primary-active);
+  color: var(--terciary);
   transform: scale(1.2);
 }
 
@@ -227,7 +231,7 @@ img {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #c0c0c0;
+  background: var(--border);
   border: none;
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
@@ -240,52 +244,6 @@ img {
 }
 
 .settings-dot:hover:not(.active) {
-  background: var(--primary-hover);
+  background: var(--secondary);
 }
 
-/* ── PORTFOLIO NAVBAR ── */
-
-.portfolio-navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.9);
-  border-bottom: 2px solid var(--primary-hover);
-}
-
-.portfolio-nav-inner {
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 14px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.portfolio-nav-name {
-  font-family: var(--font-titre);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.portfolio-nav-links {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-
-.portfolio-nav-links a {
-  font-family: var(--font-titre);
-  font-size: 14px;
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.portfolio-nav-links a:hover {
-  color: var(--primary);
-}

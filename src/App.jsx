@@ -1,31 +1,11 @@
 import HirePage from "./pages/HirePage.jsx";
-
-const LINKS = {
-  github:   "https://github.com/Nat-404ARX",
-  linkedin: "https://www.linkedin.com/in/nathan-vilquin-078855268/",
-  email:    "mailto:vilquin.nt@gmail.com",
-};
-
-function Navbar() {
-  return (
-    <header className="portfolio-navbar">
-      <div className="portfolio-nav-inner">
-        <span className="portfolio-nav-name">Nathan Vilquin</span>
-        <nav className="portfolio-nav-links">
-          <a href={LINKS.github}   target="_blank" rel="noreferrer">GitHub</a>
-          <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={LINKS.email}>Contact</a>
-        </nav>
-      </div>
-    </header>
-  );
-}
+import CvPrintArea from "./components/CvPrintArea.jsx";
 
 export default function App() {
   return (
     <>
-      <Navbar />
       <HirePage />
+      <CvPrintArea />
     </>
   );
 }

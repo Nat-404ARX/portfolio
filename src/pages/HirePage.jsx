@@ -1,118 +1,13 @@
 import { useState } from "react";
 import HireChat from "../components/HireChat.jsx";
-
-const CV_URL = "/cv/cv.pdf";
-
-const INFO = {
-  nom:          "Nathan Vilquin",
-  titre:        "Développeur Informatique Junior",
-  recherche:    "Recherche une alternance · Septembre 2027 – Juin 2028",
-  naissance:    "02/05/2007",
-  localisation: "Normandie, France",
-  permis:       "Permis B",
-  tel:          "07 76 19 54 00",
-  email:        "vilquin.nt@gmail.com",
-  linkedin:     "https://www.linkedin.com/in/nathan-vilquin-078855268/",
-  github:       "https://github.com/Nat-404ARX",
-};
-
-const APROPOS =
-  "Étudiant passionné par l'informatique et la robotique. Curieux et autonome, " +
-  "je développe depuis plusieurs années des projets personnels de conception d'applications. " +
-  "Cette démarche autodidacte m'a permis d'acquérir des compétences pratiques en développement " +
-  "et une forte capacité à analyser et résoudre des problèmes techniques de manière méthodique.\n\n" +
-  "J'ai également animé des ateliers hebdomadaires de programmation en Python afin d'initier " +
-  "des lycéens aux bases de l'informatique et de la logique algorithmique.";
-
-const INTERETS = [
-  { label: "Tir à l'arc", url: "https://www.facebook.com/TiralarcAuffay" },
-  { label: "Aïkido",      url: "https://aikido-club-dieppois.jimdosite.com" },
-  { label: "Jeux de cartes", url: null },
-  { label: "Jeux vidéos",   url: null },
-  { label: "Robotique",     url: null },
-];
-
-const HARD_SKILLS = [
-  "Python (avancé)", "Django",
-  "HTML / CSS / JS", "React (UX/UI)",
-  "MongoDB", "PostgreSQL",
-  "C# (Maui)", "Arduino / C++",
-  "UML", "Méthodes Agiles",
-  "API REST", "Modélisation 3D",
-];
-
-const SOFT_SKILLS = [
-  "Travail en équipe", "Gestion de projet",
-  "Adaptatif", "Communication technique",
-  "Autonomie", "Curieux",
-  "Persévérant", "Créatif",
-  "Pédagogue", "Logique",
-  "Patient", "Organisation",
-  "Anglais B1", "Allemand B1",
-];
-
-const EXPERIENCES = [
-  {
-    year: "2026",
-    title: "Stagiaire",
-    company: "Boc Lab",
-    location: "Rouen",
-    current: true,
-    description:
-      "Développement d'un outil numérique destiné aux magiciens. Projet combinant IoT, " +
-      "développement backend et intégration d'un service Appel/SMS.",
-    logo: "/cv/logo-klaq.png",
-    siteUrl: "https://pierreboc.com",
-  },
-  {
-    year: "2021",
-    title: "Stagiaire",
-    company: "CIM Normandie",
-    location: "Offranville",
-    current: false,
-    description:
-      "Stage de 3ème. Observation de la fabrication de machines et robots sur mesure, " +
-      "de la conception à la mise en place.",
-    logo: "/cv/logo-cim.jpg",
-    siteUrl: "https://www.cim-normandie.com",
-  },
-];
-
-const FORMATIONS = [
-  {
-    years: "2025 →",
-    degree: "Bachelor Concepteur Développeur d'applications",
-    school: "CESI",
-    detail: "Formation actuelle",
-    current: true,
-    logo: "/cv/logo-cesi.png",
-    siteUrl: "https://www.cesi.fr",
-  },
-  {
-    years: "2022 – 2025",
-    degree: "Baccalauréat Général",
-    school: "Lycée Pablo Neruda",
-    detail: "Spécialité Mathématiques, NSI + Maths Experte",
-    current: false,
-    logo: "/cv/logo-lycee-pablo-neruda.png",
-    siteUrl: "https://www.lycee-pablo-neruda-dieppe.fr",
-  },
-  {
-    years: "2018 – 2022",
-    degree: "Diplôme National du Brevet",
-    school: "Collège Jean Malaurie",
-    detail: null,
-    current: false,
-    logo: "/cv/logo-arsene.png",
-    siteUrl: "https://jeanmalaurie.arsene76.fr",
-  },
-];
+import CvDownloadButton from "../components/CvDownloadButton.jsx";
+import { INFO, APROPOS, EXPERIENCES, FORMATIONS, INTERETS, HARD_SKILLS, SOFT_SKILLS } from "../data/cvData.js";
 
 const SECTIONS = [
-  { key: "competences", label: "Compétences"               },
-  { key: "experience",  label: "Expérience professionnelle" },
-  { key: "formations",  label: "Formations"                },
-  { key: "apropos",     label: "À propos"                  },
+  { key: "competences", label: "Mes Compétences"  },
+  { key: "experience",  label: "Mes Expériences"  },
+  { key: "formations",  label: "Mes Formations"   },
+  { key: "apropos",     label: "À Propos"         },
 ];
 
 function TimelineItem({ yearLabel, current, header, description }) {
@@ -191,13 +86,9 @@ export default function HirePage() {
         {/* ────────────── COLONNE GAUCHE ─────────────────────── */}
         <aside className="hire-sidebar">
 
-          <div className="hire-sidebar-photo">
-            <div className="hire-photo-placeholder">
-              {INFO.nom.charAt(0)}
-            </div>
-          </div>
+          <img src="/photoCV.jpg" alt="Nathan Vilquin" className="hire-sidebar-photo" />
 
-          <div className="hire-sidebar-section hire-sidebar-section--dark">
+          <div className="hire-sidebar-section">
             <p className="hire-sidebar-heading">Information diverse</p>
             <ul className="hire-sidebar-list">
               <li>{INFO.naissance}</li>
@@ -226,7 +117,7 @@ export default function HirePage() {
             </ul>
           </div>
 
-          <div className="hire-sidebar-section hire-sidebar-section--dark">
+          <div className="hire-sidebar-section">
             <p className="hire-sidebar-heading">Centres d'intérêt</p>
             <div className="hire-interests">
               {INTERETS.map(({ label, url }) => (
@@ -235,21 +126,21 @@ export default function HirePage() {
             </div>
           </div>
 
-          {CV_URL !== "#" && (
-            <div className="hire-cv-cta">
-              <a href={CV_URL} download className="btn secondary">
-                Télécharger mon CV
-              </a>
-            </div>
-          )}
-
         </aside>
 
         {/* ──────────────── CONTENU PRINCIPAL ────────────────── */}
         <div className="hire-content">
 
-          <div className="hire-recherche-banner">
-            {INFO.recherche}
+          <div className="hire-content-header">
+            <div className="hire-name-row">
+              <h1 className="hire-nom">Nathan Vilquin</h1>
+              <CvDownloadButton className="hire-cv-btn" />
+            </div>
+            <p className="hire-titre-main">{INFO.titre}</p>
+            <p className="hire-recherche-info">
+              <span className="hire-code-tag">&lt;/&gt;</span>
+              {INFO.recherche}
+            </p>
           </div>
 
           <div className="hire-nav">
@@ -260,7 +151,9 @@ export default function HirePage() {
             >
               ‹
             </button>
-            <h2 className="hire-section-title">{SECTIONS[current].label}</h2>
+            <div className="hire-section-badge">
+              <h2 className="hire-section-title">{SECTIONS[current].label}</h2>
+            </div>
             <button
               className="settings-arrow"
               onClick={next}
@@ -277,21 +170,19 @@ export default function HirePage() {
             >
 
               {/* ── Slide 0 : Compétences ── */}
-              <div className="hire-slide">
-                <div className="hire-skills-group">
-                  <p className="hire-skills-category">Hard Skills</p>
-                  <div className="skills-grid">
-                    {HARD_SKILLS.map(s => (
-                      <span key={s} className="skill-chip">{s}</span>
-                    ))}
+              <div className="hire-slide hire-slide--skills">
+                <div className="hire-skills-two-col">
+                  <div className="hire-skills-group">
+                    <p className="hire-skills-category">Hard Skills</p>
+                    <ul className="skills-list">
+                      {HARD_SKILLS.map(s => <li key={s}>{s}</li>)}
+                    </ul>
                   </div>
-                </div>
-                <div className="hire-skills-group">
-                  <p className="hire-skills-category">Soft Skills</p>
-                  <div className="skills-grid">
-                    {SOFT_SKILLS.map(s => (
-                      <span key={s} className="skill-chip skill-chip--tools">{s}</span>
-                    ))}
+                  <div className="hire-skills-group">
+                    <p className="hire-skills-category">Soft Skills</p>
+                    <ul className="skills-list">
+                      {SOFT_SKILLS.map(s => <li key={s}>{s}</li>)}
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -373,8 +264,8 @@ export default function HirePage() {
 
         </div>
       </div>
-      <HireChat />
 
+      <HireChat />
     </main>
   );
 }
