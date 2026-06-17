@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@400..900&family=Pixelify+Sans:wght@400..700&display=swap');
+
+/* ── VARIABLES ── */
+
+:root {
+  --bg:           #ffffff;
+  --bg-main:      #FAFAF8;
+  --bg-secondary: #ffffff;
+  --bg-tertiary:  #b4b4b4;
+
+  --text-main:      #101010;
+  --text-secondary: #545454;
+  --text-muted:     #737373;
+  --text-inverse:   #ffffff;
+
+  --primary:        #19b4ff;
+  --primary-hover:  #85d2ff;
+  --primary-active: #2084b6;
+  --secondary:      #d9d9d9;
+  --secondary-hover: #FAFAF8;
+
+  --border:        #a6a6a6;
+  --border-frame:  7px;
+  --border-btn:    4px;
+
+  --radius-small: 8px;
+  --radius-main:  12px;
+  --radius-large: 18px;
+  --radius:       var(--radius-main);
+
+  --font-main:   "Orbitron", sans-serif;
+  --font-pixel:  "Pixelify Sans", sans-serif;
+  --font-titre:  "Chakra Petch", sans-serif;
+
+  /* Aliases backward-compat */
+  --bg-light:               var(--bg-secondary);
+  --light-primary:          var(--primary);
+  --light-primary-lighter:  var(--primary-hover);
+  --light-primary-darker:   var(--primary-active);
+  --light-secondary:        var(--secondary);
+  --border-color:           var(--border);
+}
+
+/* ── RESET ── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  font-weight: 500;
+  cursor: default;
+  overflow-x: hidden;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+h4 {
+  font-size: 34px;
+  font-family: var(--font-main);
+  font-weight: bold;
+  color: var(--bg-light);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,
+p,
+h1, h2, h3, h4, h5, h6,
+img {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── Scrollbars ─── */
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-hover);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-hover) transparent;
+}
+
+/* ── BUTTONS ── */
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: var(--border-btn) solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-family: var(--font-pixel);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: var(--primary);
+  color: var(--bg-light);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: var(--bg-light);
+}
+
+.btn.primary:hover {
+  background-color: var(--bg-light);
+  color: var(--primary);
+}
+
+.btn.secondary {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.btn.secondary:hover {
+  background-color: var(--secondary);
+  color: var(--bg-light);
+}
+
+/* ── OVERLAY ── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* ── APP HEADER (bannière hero) ── */
+
+.app-header {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  margin-top: 72px;
+  margin-bottom: 30px;
+  height: 420px;
+  background-image: var(--app-banner, url(/cv/banniere-cv.png)), linear-gradient(135deg, #0d1b2a 0%, #0f3352 50%, #0d1b2a 100%);
+  background-size: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    margin-top: 60px;
+    height: 260px;
+    background-size: 95%;
+  }
+}
+
+/* ── SETTINGS ARROWS & DOTS (slider navigation) ── */
+
+.settings-arrow {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: var(--primary);
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 12px;
+  transition: color 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.settings-arrow:hover {
+  color: var(--primary-active);
+  transform: scale(1.2);
+}
+
+.settings-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.settings-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c0c0c0;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  padding: 0;
+}
+
+.settings-dot.active {
+  background: var(--primary);
+  transform: scale(1.25);
+}
+
+.settings-dot:hover:not(.active) {
+  background: var(--primary-hover);
+}
+
+/* ── PORTFOLIO NAVBAR ── */
+
+.portfolio-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid var(--primary-hover);
+}
+
+.portfolio-nav-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.portfolio-nav-name {
+  font-family: var(--font-titre);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.portfolio-nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.portfolio-nav-links a {
+  font-family: var(--font-titre);
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.portfolio-nav-links a:hover {
+  color: var(--primary);
+}
