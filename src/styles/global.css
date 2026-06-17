@@ -40,7 +40,7 @@
   --text-3xl:  34px;
 
   /* Couleurs supplémentaires */
-  --bg-dark:      #1c2333;
+  --bg-dark:      #545454;
   --chat-accent:  var(--terciary);
 }
 
@@ -177,6 +177,7 @@ img {
 /* ── APP HEADER (bannière hero) ── */
 
 .app-header {
+  display: none;
   width: 100vw;
   margin-left: 50%;
   transform: translateX(-50%);
@@ -246,57 +247,3 @@ img {
   background: var(--secondary);
 }
 
-/* ── PORTFOLIO NAVBAR ── */
-
-.portfolio-navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  backdrop-filter: blur(10px);
-  background: var(--bg-alt);
-  border-bottom: 2px solid var(--secondary);
-}
-
-.portfolio-nav-inner {
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 14px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.portfolio-nav-name {
-  font-family: var(--font-titre);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.portfolio-nav-links {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-
-.portfolio-nav-links a {
-  font-family: var(--font-titre);
-  font-size: var(--text-base);
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.portfolio-nav-links a:hover {
-  color: var(--primary);
-}
-
-.portfolio-nav-cv {
-  padding: 6px 14px !important;
-  font-size: var(--text-sm) !important;
-  border-radius: 4px;
-  text-decoration: none !important;
-  color: var(--primary) !important;
-}
