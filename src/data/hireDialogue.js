@@ -8,7 +8,7 @@ export const DIALOGUE = [
   {
     id: "start",
     speaker: "tix",
-    text: "Salut ! Moi c'est Tix, l'assistant virtuel d'Artix Studio. Nathan m'a demandé de te présenter son profil de façon originale.",
+    text: "Salut !",
     next: "nat-1",
   },
   {

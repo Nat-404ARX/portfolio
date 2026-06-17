@@ -63,7 +63,7 @@ export default function HireChat() {
               <div className="hire-chat-head-avatar hire-chat-head-avatar--letter">
                 <span>T</span>
               </div>
-              <span className="hire-chat-head-title">Discuter avec Tix</span>
+              <span className="hire-chat-head-title">Discuter avec Nathan</span>
               <button className="hire-chat-close" onClick={() => setIsOpen(false)}>✕</button>
             </div>
 
@@ -71,8 +71,8 @@ export default function HireChat() {
             <div className="hire-chat-messages" ref={scrollRef}>
               {!started ? (
                 <div className="hire-chat-intro">
-                  <div className="hire-chat-intro-avatar">T</div>
-                  <p>Tix veut te présenter Nathan de façon originale. Prêt à commencer ?</p>
+                  <div className="hire-chat-intro-avatar">N</div>
+                  <p>Prêt à commencer ?</p>
                 </div>
               ) : (
                 history.map((node, i) => (

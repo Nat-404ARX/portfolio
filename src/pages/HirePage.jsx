@@ -109,10 +109,10 @@ const FORMATIONS = [
 ];
 
 const SECTIONS = [
-  { key: "competences", label: "Compétences"               },
-  { key: "experience",  label: "Expérience professionnelle" },
-  { key: "formations",  label: "Formations"                },
-  { key: "apropos",     label: "À propos"                  },
+  { key: "competences", label: "Mes Compétences"  },
+  { key: "experience",  label: "Mes Expériences"  },
+  { key: "formations",  label: "Mes Formations"   },
+  { key: "apropos",     label: "À Propos"         },
 ];
 
 function TimelineItem({ yearLabel, current, header, description }) {
@@ -191,13 +191,9 @@ export default function HirePage() {
         {/* ────────────── COLONNE GAUCHE ─────────────────────── */}
         <aside className="hire-sidebar">
 
-          <div className="hire-sidebar-photo">
-            <div className="hire-photo-placeholder">
-              {INFO.nom.charAt(0)}
-            </div>
-          </div>
+          <img src="/photoCV.jpg" alt="Nathan Vilquin" className="hire-sidebar-photo" />
 
-          <div className="hire-sidebar-section hire-sidebar-section--dark">
+          <div className="hire-sidebar-section">
             <p className="hire-sidebar-heading">Information diverse</p>
             <ul className="hire-sidebar-list">
               <li>{INFO.naissance}</li>
@@ -226,7 +222,7 @@ export default function HirePage() {
             </ul>
           </div>
 
-          <div className="hire-sidebar-section hire-sidebar-section--dark">
+          <div className="hire-sidebar-section">
             <p className="hire-sidebar-heading">Centres d'intérêt</p>
             <div className="hire-interests">
               {INTERETS.map(({ label, url }) => (
@@ -235,21 +231,17 @@ export default function HirePage() {
             </div>
           </div>
 
-          {CV_URL !== "#" && (
-            <div className="hire-cv-cta">
-              <a href={CV_URL} download className="btn secondary">
-                Télécharger mon CV
-              </a>
-            </div>
-          )}
-
         </aside>
 
         {/* ──────────────── CONTENU PRINCIPAL ────────────────── */}
         <div className="hire-content">
 
-          <div className="hire-recherche-banner">
-            {INFO.recherche}
+          <div className="hire-content-header">
+            <h1 className="hire-titre-main">{INFO.titre}</h1>
+            <p className="hire-recherche-info">
+              <span className="hire-code-tag">&lt;/&gt;</span>
+              {INFO.recherche}
+            </p>
           </div>
 
           <div className="hire-nav">
@@ -260,7 +252,9 @@ export default function HirePage() {
             >
               ‹
             </button>
-            <h2 className="hire-section-title">{SECTIONS[current].label}</h2>
+            <div className="hire-section-badge">
+              <h2 className="hire-section-title">{SECTIONS[current].label}</h2>
+            </div>
             <button
               className="settings-arrow"
               onClick={next}
@@ -277,21 +271,19 @@ export default function HirePage() {
             >
 
               {/* ── Slide 0 : Compétences ── */}
-              <div className="hire-slide">
-                <div className="hire-skills-group">
-                  <p className="hire-skills-category">Hard Skills</p>
-                  <div className="skills-grid">
-                    {HARD_SKILLS.map(s => (
-                      <span key={s} className="skill-chip">{s}</span>
-                    ))}
+              <div className="hire-slide hire-slide--skills">
+                <div className="hire-skills-two-col">
+                  <div className="hire-skills-group">
+                    <p className="hire-skills-category">Hard Skills</p>
+                    <ul className="skills-list">
+                      {HARD_SKILLS.map(s => <li key={s}>{s}</li>)}
+                    </ul>
                   </div>
-                </div>
-                <div className="hire-skills-group">
-                  <p className="hire-skills-category">Soft Skills</p>
-                  <div className="skills-grid">
-                    {SOFT_SKILLS.map(s => (
-                      <span key={s} className="skill-chip skill-chip--tools">{s}</span>
-                    ))}
+                  <div className="hire-skills-group">
+                    <p className="hire-skills-category">Soft Skills</p>
+                    <ul className="skills-list">
+                      {SOFT_SKILLS.map(s => <li key={s}>{s}</li>)}
+                    </ul>
                   </div>
                 </div>
               </div>

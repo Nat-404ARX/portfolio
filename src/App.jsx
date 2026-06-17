@@ -4,6 +4,7 @@ const LINKS = {
   github:   "https://github.com/Nat-404ARX",
   linkedin: "https://www.linkedin.com/in/nathan-vilquin-078855268/",
   email:    "mailto:vilquin.nt@gmail.com",
+  cv:       "/cv/cv.pdf",
 };
 
 function Navbar() {
@@ -15,6 +16,7 @@ function Navbar() {
           <a href={LINKS.github}   target="_blank" rel="noreferrer">GitHub</a>
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={LINKS.email}>Contact</a>
+          <a href={LINKS.cv} download className="btn portfolio-nav-cv">CV</a>
         </nav>
       </div>
     </header>
