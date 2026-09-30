@@ -138,8 +138,9 @@ export default function HirePage() {
             </div>
             <p className="hire-titre-main">{INFO.titre}</p>
             <p className="hire-recherche-info">
-              <span className="hire-code-tag">&lt;/&gt;</span>
+              <span className="hire-code-tag">&lt;</span>
               {INFO.recherche}
+              <span className="hire-code-tag">/&gt;</span>
             </p>
           </div>
 

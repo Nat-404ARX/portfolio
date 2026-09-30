@@ -145,6 +145,7 @@ export default function HireChat() {
   return (
     <>
       {/* ── Bouton flottant ── */}
+      {/*
       <button
         className="hire-chat-btn"
         onClick={() => setIsOpen(o => !o)}
@@ -153,6 +154,7 @@ export default function HireChat() {
       >
         <span className="hire-chat-btn-letter">N</span>
       </button>
+      */}
 
       {/* ── Sidebar ── */}
       {isOpen && (

@@ -79,7 +79,7 @@
   color: var(--bg-alt);
   font-family: var(--font-main);
   border-bottom: var(--border-btn) solid var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1.05;
 }
 
 .hire-sidebar-list li::after {
@@ -199,7 +199,7 @@
   color: var(--primary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  line-height: 1.35;
+  line-height: 1.25;
   margin: 0 0 10px !important;
 }
 
@@ -239,6 +239,7 @@
   background: var(--primary);
   border-radius: var(--radius-small);
   padding: 8px 24px;
+  height: 100%;
 }
 
 .hire-section-title {
@@ -360,7 +361,7 @@
   font-family: var(--font-titre);
   font-size: var(--text-base);
   color: var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1.25;
 }
 
 .skills-list li::before {
@@ -451,7 +452,7 @@
   font-size: var(--text-lg);
   color: var(--primary);
   margin: 0 !important;
-  line-height: 1.3;
+  line-height: 0.5;
 }
 
 .cv-role {
@@ -489,7 +490,7 @@
 .cv-desc {
   font-size: var(--text-base);
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.05;
   max-width: 100%;
   margin: 0 !important;
 }
@@ -509,7 +510,7 @@
 .hire-apropos-text {
   font-size: var(--text-md);
   color: var(--text-secondary);
-  line-height: 1.75;
+  line-height: 1.05;
   max-width: 700px;
   margin: 0 !important;
 }
